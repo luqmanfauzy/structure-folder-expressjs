@@ -1,4 +1,4 @@
-import { verifyToken } from '../utils/jwt.util.js';
+import { verifyToken } from '../../Utils/jwt.util.js';
 
 export const authenticate = (req, res, next) => {
     const authHeader = req.headers.authorization;

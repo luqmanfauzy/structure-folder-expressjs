@@ -1,5 +1,5 @@
-import { hashPassword } from '../utils/hash.util.js';
-import * as userModel from '../models/user.model.js';
+import { hashPassword } from '../Utils/hash.util.js';
+import * as userModel from '../Models/user.model.js';
 
 export const createUser = async (data) => {
 

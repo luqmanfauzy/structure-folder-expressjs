@@ -9,8 +9,34 @@ datasource db {
 
 model User {
   id        Int      @id @default(autoincrement())
-  name      String
+  fullname  String
   email     String   @unique
   password  String
   createdAt DateTime @default(now())
+}
+
+model Product {
+  id          BigInt   @id @default(autoincrement())
+  barcode     String   @unique
+  name        String
+  category_id BigInt?
+  category    Category? @relation(fields: [category_id], references: [id], onDelete: SetNull)
+  price       Decimal
+  cost_price  Decimal  @default(0)
+  stock       Int      @default(0)
+  image       String?
+  description String?
+  status      Boolean  @default(true)
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+}
+
+model Category {
+  id          BigInt    @id @default(autoincrement())
+  name        String    @unique
+  description String?
+  status      Boolean   @default(true)
+  created_at  DateTime  @default(now())
+  updated_at  DateTime  @updatedAt
+  products    Product[]
 }
